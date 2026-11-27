@@ -15,12 +15,7 @@ $mots = [
 if (!isset($_SESSION['motMystere'])) {
 
     $_SESSION['motMystere'] = $mots[array_rand($mots)];
-
     $_SESSION['proposition'] = "";
-
     $_SESSION['essais'] = 0;
-
-    $_SESSION['historique'] = [];
-
     $_SESSION['termine'] = false;
 }

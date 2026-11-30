@@ -13,141 +13,190 @@ $mots = [
 ];
 
 if (!isset($_SESSION['motMystere'])) {
-
     $_SESSION['motMystere'] = $mots[array_rand($mots)];
-    $_SESSION['proposition'] = "";
+    $_SESSION['tentatives'] = [];
     $_SESSION['essais'] = 0;
     $_SESSION['termine'] = false;
 }
-if (!isset($_SESSION['motMystere'])) {
 
-    $_SESSION['motMystere'] = $mots[array_rand($mots)];
-    $_SESSION['try'] = "";
-    $_SESSION['essais'] = 0;
-    $_SESSION['termine'] = false;
-    
-}
-$try = strtoupper($_POST['try'] ?? '');
+// Sécurité : initialise les variables si elles n'existent pas
+$_SESSION['tentatives'] = $_SESSION['tentatives'] ?? [];
+$_SESSION['essais'] = $_SESSION['essais'] ?? 0;
+$_SESSION['termine'] = $_SESSION['termine'] ?? false;
 
-for($i = 0; $i < strlen($try); $i++) {
-    $lettre = $try[$i];
-    for ($j = 0; $j < strlen($_SESSION['motMystere']); $j++) {
-        if ($lettre === $_SESSION['motMystere'][$j]) {
-            if ($i === $j) {
-                echo "La lettre $lettre est à la bonne position.<br>";
-            } else {
-                echo "La lettre $lettre est dans le mot mais à la mauvaise position.<br>";
-            }
+// Traitement du bouton Valider
+if (isset($_POST['valider']) && !$_SESSION['termine']) {
+
+    // Récupération du mot proposé
+    $try = strtoupper(trim($_POST['try'] ?? ''));
+
+    // Vérification : exactement 6 lettres
+    if (strlen($try) === 6 && ctype_alpha($try)) {
+
+        // Enregistrement de la tentative
+        $_SESSION['tentatives'][] = $try;
+
+        // Incrémentation du nombre d'essais
+        $_SESSION['essais']++;
+
+        // Vérification de la victoire
+        if ($try === $_SESSION['motMystere']) {
+
+            $_SESSION['message'] = "Bravo ! Tu as trouvé le mot !";
+            $_SESSION['termine'] = true;
+
+        // Vérification de la défaite
+        } elseif ($_SESSION['essais'] >= 6) {
+
+            $_SESSION['message'] = "Perdu ! Le mot était " . $_SESSION['motMystere'];
+            $_SESSION['termine'] = true;
+
+        // Le joueur peut continuer
+        } else {
+
+            $_SESSION['message'] = "Ce n'est pas le bon mot, essaie encore !";
         }
+
+    } else {
+
+        $_SESSION['message'] = "Tu dois saisir exactement 6 lettres.";
     }
 }
+
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sportdle</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
-        <button>☰</button>
+        <button type="button">☰</button>
         <h1>Sportdle</h1>
-        <button>⚙</button>
+        <button type="button">⚙</button>
     </header>
 
     <main>
+
+        <?php if (isset($_SESSION['message'])): ?>
+
+            <p>
+                <?= htmlspecialchars($_SESSION['message']) ?>
+            </p>
+
+            <?php unset($_SESSION['message']); ?>
+
+        <?php endif; ?>
+
         <h2>Bienvenue sur Sportdle</h2>
+
         <p>Trouve le mot de 6 lettres en 6 tentatives.</p>
 
-        <form method="POST" action="game.php" id="formJeu">
-        <input type="hidden" name="try" id="tryInput">
+        <form method="POST" id="formJeu">
+
+            <!-- Champ caché contenant le mot proposé -->
+            <input
+                type="hidden"
+                name="try"
+                id="tryInput"
+                value=""
+            >
+            <input type="hidden" name="nb_tentatives", id="nb_tentatives", value="<?= $_POST["nb_tentatives"] ?? 0 ?>">
             <div id="grille">
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
 
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
+                <?php for ($ligne = 0; $ligne < 6; $ligne++): ?>
 
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
+                    <?php
+                    $mot = $_SESSION['tentatives'][$ligne] ?? "";
+                    $lettres = str_split($mot);
+                    ?>
 
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
+                    <?php for ($colonne = 0; $colonne < 6; $colonne++): ?>
 
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
+                        <div class="case">
+                            <?= htmlspecialchars($lettres[$colonne] ?? '') ?>
+                        </div>
 
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
-                <div class="case"></div>
+                    <?php endfor; ?>
+
+                <?php endfor; ?>
+
             </div>
-            <button type="submit" name="valider" id="valider">
-                    Valider
+
+            <!-- Bouton de validation masqué -->
+            <button
+                type="submit"
+                name="valider"
+                id="valider"
+                style="display:none;"
+            >
+                Valider
             </button>
 
-         </form>
+        </form>
 
+        <!-- Clavier virtuel -->
         <div class="clavier">
-            <button>A</button>
-            <button>Z</button>
-            <button>E</button>
-            <button>R</button>
-            <button>T</button>
-            <button>Y</button>
-            <button>U</button>
-            <button>I</button>
-            <button>O</button>
-            <button>P</button>
 
-            <button>Q</button>
-            <button>S</button>
-            <button>D</button>
-            <button>F</button>
-            <button>G</button>
-            <button>H</button>
-            <button>J</button>
-            <button>K</button>
-            <button>L</button>
-            <button>M</button>
+            <button type="button">A</button>
+            <button type="button">Z</button>
+            <button type="button">E</button>
+            <button type="button">R</button>
+            <button type="button">T</button>
+            <button type="button">Y</button>
+            <button type="button">U</button>
+            <button type="button">I</button>
+            <button type="button">O</button>
+            <button type="button">P</button>
 
-            <button type="button" class="special" id="toucheEntree">Entrée</button>
-            <button>W</button>
-            <button>X</button>
-            <button>C</button>
-            <button>V</button>
-            <button>B</button>
-            <button>N</button>
-            <button type="button" class="special" id="effacer">⌫</button>
+            <button type="button">Q</button>
+            <button type="button">S</button>
+            <button type="button">D</button>
+            <button type="button">F</button>
+            <button type="button">G</button>
+            <button type="button">H</button>
+            <button type="button">J</button>
+            <button type="button">K</button>
+            <button type="button">L</button>
+            <button type="button">M</button>
+
+            <button
+                type="button"
+                class="special"
+                id="toucheEntree"
+            >
+                Entrée
+            </button>
+
+            <button type="button">W</button>
+            <button type="button">X</button>
+            <button type="button">C</button>
+            <button type="button">V</button>
+            <button type="button">B</button>
+            <button type="button">N</button>
+
+            <button
+                type="button"
+                class="special"
+                id="effacer"
+            >
+                ⌫
+            </button>
+
         </div>
 
     </main>
+
     <script src="script.js"></script>
+
 </body>
 </html>

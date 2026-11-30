@@ -19,39 +19,36 @@ if (!isset($_SESSION['motMystere'])) {
     $_SESSION['termine'] = false;
 }
 
-// Sécurité : initialise les variables si elles n'existent pas
+if (isset($_POST['retry'])) {
+    session_destroy();
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit();
+}
+
 $_SESSION['tentatives'] = $_SESSION['tentatives'] ?? [];
 $_SESSION['essais'] = $_SESSION['essais'] ?? 0;
 $_SESSION['termine'] = $_SESSION['termine'] ?? false;
 
-// Traitement du bouton Valider
 if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
-    // Récupération du mot proposé
     $try = strtoupper(trim($_POST['try'] ?? ''));
 
-    // Vérification : exactement 6 lettres
     if (strlen($try) === 6 && ctype_alpha($try)) {
 
-        // Enregistrement de la tentative
         $_SESSION['tentatives'][] = $try;
 
-        // Incrémentation du nombre d'essais
         $_SESSION['essais']++;
 
-        // Vérification de la victoire
         if ($try === $_SESSION['motMystere']) {
 
             $_SESSION['message'] = "Bravo ! Tu as trouvé le mot !";
             $_SESSION['termine'] = true;
 
-        // Vérification de la défaite
         } elseif ($_SESSION['essais'] >= 6) {
 
             $_SESSION['message'] = "Perdu ! Le mot était " . $_SESSION['motMystere'];
             $_SESSION['termine'] = true;
 
-        // Le joueur peut continuer
         } else {
 
             $_SESSION['message'] = "Ce n'est pas le bon mot, essaie encore !";
@@ -101,6 +98,10 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
         <p>Trouve le mot de 6 lettres en 6 tentatives.</p>
 
+        <form method= "post">
+            <button type= "submit" name="retry">"Retry"</button>
+        </form>
+
         <form method="POST" id="formJeu">
 
             <!-- Champ caché contenant le mot proposé -->
@@ -110,7 +111,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
                 id="tryInput"
                 value=""
             >
-            <input type="hidden" name="nb_tentatives", id="nb_tentatives", value="<?= $_POST["nb_tentatives"] ?? 0 ?>">
+            <input type="hidden" name="nb_tentatives" id="nb_tentatives" value="<?= $_POST["nb_tentatives"] ?? 0 ?>">
             <div id="grille">
 
                 <?php for ($ligne = 0; $ligne < 6; $ligne++): ?>

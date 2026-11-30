@@ -47,7 +47,30 @@ main {
   align-items: center;
   justify-content: space-evenly;
 }
-
+form {
+  display: grid;
+  background: none;
+  border: solid #e1d602 2px;
+  border-radius: 20px;
+  height: 50vh;
+  width: 50vh;
+  align-items: center;
+}
+input {
+  background-color: none;
+  border: #493477;
+  border-radius: 20px;
+}
+#idmp {
+  font-size: 1.5rem;
+}
+button {
+  background-color: #140c36;
+  font-size: 1.5rem;
+  color: #aaa;
+  border-radius: 20px;
+  padding: 5px;
+}
 main p {
   color: #aaa;
 }

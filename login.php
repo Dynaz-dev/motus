@@ -14,18 +14,17 @@
         <h1>Sportdle</h1>
         <button type="button">⚙</button>
     </header>
-    <div class="form-label">
+    <main>
+        <h2>Connexion</h2>
         <form action="login.php" method="post">
-            <ul>
-                <li>
-                    <label for="mail" class="important-text">Adresse mail</label>
-                    <input type="email" id="mail" name="mail" required>
-                </li>
-                <li>
-                    <label for="pssword" class="important-text">Mot de passe :</label>
-                    <input type="password" id="pssword" name="pssword" required>
-                </li>
-            </ul>
+            <div>
+                <label for="pseudo" class="important-text" id="idmp">Pseudo :</label>
+                <input type="pseudo" id="pseudo" name="pseudo" required>
+            </div>
+            <div>
+                <label for="password" class="important-text" id="idmp">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
+            </div>
             <div class="widget-login">
                 <label>
                     <input type="checkbox" name="remember-me" value="remember-me">
@@ -35,11 +34,13 @@
                     <a href="#">Mot de passe oublié ?</a>
                 </label>
             </div>
-            <div class="connection">
+            <div>
                 <button class="button-connection" type="submit">Se connecter</button>
+                <button class="button">Créer un compte</button>
             </div>
         </form>
-    </div>
+
+    </main>
 </body>
 
 </html>

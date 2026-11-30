@@ -2,14 +2,38 @@
 session_start();
 
 $mots = [
-    "BALLON", "PANIER", "JOUEUR", "TENNIS",
-    "BASKET", "VOLLEY", "HOCKEY", "KARATE",
-    "AVIRON", "SQUASH", "SPRINT", "COURSE",
-    "PELOTE", "DRIBLE", "TACLES", "MATCHS",
-    "BUTEUR", "FAUTES", "REVERS", "PLAQUE",
-    "MUSCLE", "CARDIO", "RAPPEL", "EQUIPE",
-    "GAGNER", "FINALE", "ARENES", "POTEAU",
-    "FILETS", "DEPART", "RELAIS", "CRAMPE"
+    "BALLON",
+    "PANIER",
+    "JOUEUR",
+    "TENNIS",
+    "BASKET",
+    "VOLLEY",
+    "HOCKEY",
+    "KARATE",
+    "AVIRON",
+    "SQUASH",
+    "SPRINT",
+    "COURSE",
+    "PELOTE",
+    "DRIBLE",
+    "TACLES",
+    "MATCHS",
+    "BUTEUR",
+    "FAUTES",
+    "REVERS",
+    "PLAQUE",
+    "MUSCLE",
+    "CARDIO",
+    "RAPPEL",
+    "EQUIPE",
+    "GAGNER",
+    "FINALE",
+    "ARENES",
+    "POTEAU",
+    "FILETS",
+    "DEPART",
+    "RELAIS",
+    "CRAMPE"
 ];
 
 if (!isset($_SESSION['motMystere'])) {
@@ -43,17 +67,14 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
             $_SESSION['message'] = "Bravo ! Tu as trouvé le mot !";
             $_SESSION['termine'] = true;
-
         } elseif ($_SESSION['essais'] >= 6) {
 
             $_SESSION['message'] = "Perdu ! Le mot était " . $_SESSION['motMystere'];
             $_SESSION['termine'] = true;
-
         } else {
 
             $_SESSION['message'] = "Ce n'est pas le bon mot, essaie encore !";
         }
-
     } else {
 
         $_SESSION['message'] = "Tu dois saisir exactement 6 lettres.";
@@ -79,7 +100,10 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
     <header>
         <button type="button">☰</button>
         <h1>Sportdle</h1>
-        <button type="button">⚙</button>
+        <div>
+            <button type="button" name="connexion" id="connexion">Connexion</button>
+            <button type="button">⚙</button>
+        </div>
     </header>
 
     <main>
@@ -98,8 +122,8 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
         <p>Trouve le mot de 6 lettres en 6 tentatives.</p>
 
-        <form method= "post">
-            <button type= "submit" name="retry">"Retry"</button>
+        <form method="post">
+            <button type="submit" name="retry">"Retry"</button>
         </form>
 
         <form method="POST" id="formJeu">
@@ -109,8 +133,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
                 type="hidden"
                 name="try"
                 id="tryInput"
-                value=""
-            >
+                value="">
             <input type="hidden" name="nb_tentatives" id="nb_tentatives" value="<?= $_POST["nb_tentatives"] ?? 0 ?>">
             <div id="grille">
 
@@ -138,8 +161,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
                 type="submit"
                 name="valider"
                 id="valider"
-                style="display:none;"
-            >
+                style="display:none;">
                 Valider
             </button>
 
@@ -173,8 +195,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
             <button
                 type="button"
                 class="special"
-                id="toucheEntree"
-            >
+                id="toucheEntree">
                 Entrée
             </button>
 
@@ -188,8 +209,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
             <button
                 type="button"
                 class="special"
-                id="effacer"
-            >
+                id="effacer">
                 ⌫
             </button>
 
@@ -200,4 +220,5 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
     <script src="script.js"></script>
 
 </body>
+
 </html>

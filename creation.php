@@ -22,11 +22,15 @@
                 <ul>
                     <li>
                         <label for="lastname" class="important-text">Nom</label>
-                        <input type="text" id="lastname" name="lastname" value="<?= htmlspecialchars($_POST['lastname'] ?? '') ?>" required>
+                        <input type="text" id="lastname" name="lastname" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>" required>
                     </li>
                     <li>
                         <label for="firstname" class="important-text">Prénom</label>
-                        <input type="text" id="firstname" name="firstname" value="<?= htmlspecialchars($_POST['firstname'] ?? '') ?>" required>
+                        <input type="text" id="firstname" name="firstname" value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>" required>
+                    </li>
+                    <li>
+                        <label for="pseudo" class="important-text">Pseudo</label>
+                        <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($_POST['pseudo'] ?? '') ?>" required>
                     </li>
                     <li>
                         <label for="mail" class="important-text">Email</label>
@@ -35,10 +39,6 @@
                     <li>
                         <label for="pssword" class="important-text">Mot de passe</label>
                         <input type="password" id="pssword" name="pssword" minlength="8" required>
-                    </li>
-                    <li>
-                        <label for="phone" class="important-text">Téléphone</label>
-                        <input type="tel" id="phone" name="phone" value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>" required>
                     </li>
                 </ul>
                 <div class="connection">

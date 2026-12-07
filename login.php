@@ -11,12 +11,14 @@
 <body>
     <header>
         <button type="button">☰</button>
-        <h1>Sportdle</h1>
+        <a href="index.php" id="connexion">
+            <h1>Sportdle</h1>
+        </a>
         <button type="button">⚙</button>
     </header>
     <main>
         <h2>Connexion</h2>
-        <form action="login.php" method="post">
+        <form action="login.php" method="post" id="loginForm">
             <div>
                 <label for="pseudo" class="important-text" id="idmp">Pseudo :</label>
                 <input type="pseudo" id="pseudo" name="pseudo" required>
@@ -36,9 +38,12 @@
             </div>
             <div>
                 <button class="button-connection" type="submit">Se connecter</button>
-                <button class="button">Créer un compte</button>
+
             </div>
         </form>
+        <a href="creation.php">
+            <button class="button">Créer un compte</button>
+        </a>
 
     </main>
 </body>

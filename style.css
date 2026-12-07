@@ -13,6 +13,9 @@ body {
   display: flex;
   flex-direction: column;
 }
+h1 {
+  font-size: 25px;
+}
 
 header {
   display: flex;
@@ -28,6 +31,7 @@ header {
   font-size: 25px;
   cursor: pointer;
   padding-right: 15px;
+  text-decoration: none;
 }
 
 header button {
@@ -47,7 +51,7 @@ main {
   align-items: center;
   justify-content: space-evenly;
 }
-form {
+#loginForm {
   display: grid;
   background: none;
   border: solid #e1d602 2px;

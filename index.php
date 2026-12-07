@@ -58,8 +58,35 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
     $try = strtoupper(trim($_POST['try'] ?? ''));
 
     if (strlen($try) === 6 && ctype_alpha($try)) {
+        # lettres bien placées
+        $propLettres = str_split($try);
+        $secretLettres = str_split($_SESSION['motMystere']);
 
-        $_SESSION['tentatives'][] = $try;
+        $longueur = 6;
+
+        $resultat = array_fill(0, $longueur, 'absente');
+
+        for ($i = 0; $i < $longueur; $i++) {
+            if ($propLettres[$i] === $secretLettres[$i]) {
+                $resultat[$i] = 'bien-placee';
+            }
+        }
+
+        # lettres mal placées
+        for ($i = 0; $i < $longueur; $i++) {
+            if ($resultat[$i] === 'absente') {
+                $indexTrouve = array_search($propLettres[$i], $secretLettres);
+
+                if ($indexTrouve !== false) {
+                    $resultat[$i] = 'mal-placee';
+                }
+            }
+        }
+
+        $_SESSION['tentatives'][] = [
+            'mot' => $try,
+            'resultat' => $resultat
+        ];
 
         $_SESSION['essais']++;
 
@@ -99,9 +126,11 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
     <header>
         <button type="button">☰</button>
-        <h1>Sportdle</h1>
+        <a href="index.php" id="connexion">
+            <h1>Sportdle</h1>
+        </a>
         <div>
-            <button type="button" name="connexion" id="connexion">Connexion</button>
+            <a href="login.php" class="btn-connexion" id="connexion">Connexion</a>
             <button type="button">⚙</button>
         </div>
     </header>
@@ -140,8 +169,10 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
                 <?php for ($ligne = 0; $ligne < 6; $ligne++): ?>
 
                     <?php
-                    $mot = $_SESSION['tentatives'][$ligne] ?? "";
-                    $lettres = str_split($mot);
+                    $tentative = $_SESSION['tentatives'][$ligne] ?? null;
+
+                    $lettres = $tentative ? str_split($tentative['mot']) : [];
+                    $resultats = $tentative['resultat'] ?? [];
                     ?>
 
                     <?php for ($colonne = 0; $colonne < 6; $colonne++): ?>

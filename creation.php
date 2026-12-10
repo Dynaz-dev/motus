@@ -1,5 +1,7 @@
 <?php
 require_once 'database.php';
+require_once __DIR__ . '/config.php';
+
 $hash = password_hash($MotDePasse, PASSWORD_DEFAULT);
 
 ?>

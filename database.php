@@ -27,8 +27,9 @@ function getMotMystere($pdo)
 
 # Partie utilisateurs 
 
-function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $password)
+function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $mot_de_passe)
 {
+    $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
     $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mail, :mot_de_passe)";
 }
 

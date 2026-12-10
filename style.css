@@ -123,8 +123,8 @@ main p {
   grid-column: span 2;
 }
 .case.bien-placee {
-  background-color: #e53935;
-  border-color: #e53935;
+  background-color: #148d07;
+  border-color: #148d07;
   color: white;
 }
 .case.mal-placee {

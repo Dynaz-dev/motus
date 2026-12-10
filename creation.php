@@ -2,8 +2,13 @@
 require_once 'database.php';
 require_once __DIR__ . '/config.php';
 
-$hash = password_hash($MotDePasse, PASSWORD_DEFAULT);
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){ 
+    $nom = $_POST['nom'];
+    $prenom = $_POST['prenom'];
+    $pseudo = $_POST['pseudo'];
+    $mail = $_POST['mail'];
+    $password = $_POST['password'];
+}
 ?>
 
 <!DOCTYPE html>
@@ -26,15 +31,15 @@ $hash = password_hash($MotDePasse, PASSWORD_DEFAULT);
     </header>
     <main>
         <div class="form-label">
-            <form action="creation.php" method="post" id="loginForm">
+            <form action="creation.php" method="POST" id="loginForm">
                 <ul>
                     <li>
-                        <label for="lastname" class="important-text">Nom</label>
-                        <input type="text" id="lastname" name="lastname" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>" required>
+                        <label for="nom" class="important-text">Nom</label>
+                        <input type="text" id="nom" name="nom" value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>" required>
                     </li>
                     <li>
-                        <label for="firstname" class="important-text">Prénom</label>
-                        <input type="text" id="firstname" name="firstname" value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>" required>
+                        <label for="prenom" class="important-text">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>" required>
                     </li>
                     <li>
                         <label for="pseudo" class="important-text">Pseudo</label>

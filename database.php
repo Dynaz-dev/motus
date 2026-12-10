@@ -31,6 +31,13 @@ function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $mot_de_passe)
 {
     $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
     $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mail, :mot_de_passe)";
+        
+    $requete = $pdo->prepare($sql);
+
+    return $requete->execute([
+        'pseudo' => $pseudo,
+        'mot_de_passe' => $hash
+    ]);
 }
 
 function connexionUser($pdo, $pseudo, $password) {}

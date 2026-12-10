@@ -1,43 +1,10 @@
 <?php
 session_start();
+require_once 'database.php';
 
-$mots = [
-    "BALLON",
-    "PANIER",
-    "JOUEUR",
-    "TENNIS",
-    "BASKET",
-    "VOLLEY",
-    "HOCKEY",
-    "KARATE",
-    "AVIRON",
-    "SQUASH",
-    "SPRINT",
-    "COURSE",
-    "PELOTE",
-    "DRIBLE",
-    "TACLES",
-    "MATCHS",
-    "BUTEUR",
-    "FAUTES",
-    "REVERS",
-    "PLAQUE",
-    "MUSCLE",
-    "CARDIO",
-    "RAPPEL",
-    "EQUIPE",
-    "GAGNER",
-    "FINALE",
-    "ARENES",
-    "POTEAU",
-    "FILETS",
-    "DEPART",
-    "RELAIS",
-    "CRAMPE"
-];
 
 if (!isset($_SESSION['motMystere'])) {
-    $_SESSION['motMystere'] = $mots[array_rand($mots)];
+    $_SESSION['motMystere'] = getMotMystere($pdo);
     $_SESSION['tentatives'] = [];
     $_SESSION['essais'] = 0;
     $_SESSION['termine'] = false;
@@ -58,7 +25,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
     $try = strtoupper(trim($_POST['try'] ?? ''));
 
     if (strlen($try) === 6 && ctype_alpha($try)) {
-        # lettres bien placées
+
         $propLettres = str_split($try);
         $secretLettres = str_split($_SESSION['motMystere']);
 
@@ -66,19 +33,33 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
         $resultat = array_fill(0, $longueur, 'absente');
 
+        $lettresRestantes = $secretLettres;
+
+        //  lettres bien placées
         for ($i = 0; $i < $longueur; $i++) {
+
             if ($propLettres[$i] === $secretLettres[$i]) {
+
                 $resultat[$i] = 'bien-placee';
+                $lettresRestantes[$i] = null;
             }
         }
 
-        # lettres mal placées
+        //  lettres mal placées
         for ($i = 0; $i < $longueur; $i++) {
+
             if ($resultat[$i] === 'absente') {
-                $indexTrouve = array_search($propLettres[$i], $secretLettres);
+
+                $indexTrouve = array_search(
+                    $propLettres[$i],
+                    $lettresRestantes,
+                    true
+                );
 
                 if ($indexTrouve !== false) {
+
                     $resultat[$i] = 'mal-placee';
+                    $lettresRestantes[$indexTrouve] = null;
                 }
             }
         }
@@ -157,7 +138,6 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
         <form method="POST" id="formJeu">
 
-            <!-- Champ caché contenant le mot proposé -->
             <input
                 type="hidden"
                 name="try"
@@ -177,7 +157,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
                     <?php for ($colonne = 0; $colonne < 6; $colonne++): ?>
 
-                        <div class="case">
+                        <div class="case <?= $resultats[$colonne] ?? '' ?>">
                             <?= htmlspecialchars($lettres[$colonne] ?? '') ?>
                         </div>
 
@@ -187,7 +167,6 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
             </div>
 
-            <!-- Bouton de validation masqué -->
             <button
                 type="submit"
                 name="valider"
@@ -198,7 +177,6 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
         </form>
 
-        <!-- Clavier virtuel -->
         <div class="clavier">
 
             <button type="button">A</button>

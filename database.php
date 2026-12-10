@@ -1,9 +1,5 @@
 <?php
-
-$host = "php-db";
-$dbname = "sportdle";
-$username = "root";
-$password = "password";
+require_once __DIR__ . '/config.php';
 
 try {
 
@@ -33,7 +29,7 @@ function getMotMystere($pdo)
 
 function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $password)
 {
-    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, password) VALUES (:nom, :prenom, :pseudo, :mail, :password)";
+    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mail, :mot_de_passe)";
 }
 
 function connexionUser($pdo, $pseudo, $password) {}

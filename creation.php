@@ -1,5 +1,7 @@
 <?php
 require_once 'database.php';
+$hash = password_hash($MotDePasse, PASSWORD_DEFAULT);
+
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +24,7 @@ require_once 'database.php';
     </header>
     <main>
         <div class="form-label">
-            <form action="register.php" method="post" id="loginForm">
+            <form action="creation.php" method="post" id="loginForm">
                 <ul>
                     <li>
                         <label for="lastname" class="important-text">Nom</label>
@@ -41,8 +43,8 @@ require_once 'database.php';
                         <input type="email" id="mail" name="mail" value="<?= htmlspecialchars($_POST['mail'] ?? '') ?>" required>
                     </li>
                     <li>
-                        <label for="pssword" class="important-text">Mot de passe</label>
-                        <input type="password" id="pssword" name="pssword" minlength="8" required>
+                        <label for="password" class="important-text">Mot de passe</label>
+                        <input type="password" id="password" name="password" minlength="8" required>
                     </li>
                 </ul>
                 <div class="connection">

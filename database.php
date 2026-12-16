@@ -29,15 +29,44 @@ function getMotMystere($pdo)
 
 function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $mot_de_passe)
 {
-    $hash = password_hash($motDePasse, PASSWORD_DEFAULT);
+    $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
     $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mail, :mot_de_passe)";
-        
+
     $requete = $pdo->prepare($sql);
 
     return $requete->execute([
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'mail' => $mail,
         'pseudo' => $pseudo,
         'mot_de_passe' => $hash
     ]);
 }
 
-function connexionUser($pdo, $pseudo, $password) {}
+function get_user_by_pseudo(PDO $pdo, $pseudo)
+{
+    $sql = "SELECT * FROM utilisateurs WHERE pseudo = :pseudo";
+
+    $requete = $pdo->prepare($sql);
+    $requete->execute(['pseudo' => $pseudo]);
+
+    return $requete->fetch(PDO::FETCH_ASSOC);
+}
+
+function connexion(PDO $pdo, string $pseudo, string $mot_de_passe)
+{
+
+    $user = get_user_by_pseudo($pdo, $pseudo);
+
+    if (!$user) {
+        return false;
+    }
+    if (!password_verify($mot_de_passe, $user['mot_de_passe'])) {
+        return false;
+    }
+    session_regenerate_id(true);
+
+    $_SESSION['pseudo'] = $user['pseudo'];
+
+    return true;
+}

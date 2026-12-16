@@ -27,17 +27,16 @@ function getMotMystere($pdo)
 
 # Partie utilisateurs 
 
-function creerUser($pdo, $nom, $prenom, $pseudo, $mail, $mot_de_passe)
+function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe)
 {
     $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mail, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mail, :mot_de_passe)";
+    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mot_de_passe)";
 
     $requete = $pdo->prepare($sql);
 
     return $requete->execute([
         'nom' => $nom,
         'prenom' => $prenom,
-        'mail' => $mail,
         'pseudo' => $pseudo,
         'mot_de_passe' => $hash
     ]);

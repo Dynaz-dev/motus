@@ -2,12 +2,17 @@
 require_once 'database.php';
 require_once __DIR__ . '/config.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST'){ 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = $_POST['nom'];
     $prenom = $_POST['prenom'];
     $pseudo = $_POST['pseudo'];
-    $mail = $_POST['mail'];
-    $password = $_POST['password'];
+    $mot_de_passe = $_POST['password'];
+
+    if (creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe)) {
+        header('Location: login.php');
+    } else {
+        echo "Erreur lors de la création du compte.";
+    }
 }
 ?>
 
@@ -44,10 +49,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
                     <li>
                         <label for="pseudo" class="important-text">Pseudo</label>
                         <input type="text" id="pseudo" name="pseudo" value="<?= htmlspecialchars($_POST['pseudo'] ?? '') ?>" required>
-                    </li>
-                    <li>
-                        <label for="mail" class="important-text">Email</label>
-                        <input type="email" id="mail" name="mail" value="<?= htmlspecialchars($_POST['mail'] ?? '') ?>" required>
                     </li>
                     <li>
                         <label for="password" class="important-text">Mot de passe</label>

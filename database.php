@@ -27,10 +27,10 @@ function getMotMystere($pdo)
 
 # Partie utilisateurs 
 
-function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe)
+function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe, $ip)
 {
     $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
-    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mot_de_passe) VALUES (:nom, :prenom, :pseudo, :mot_de_passe)";
+    $sql = "INSERT INTO utilisateurs (nom, prenom, pseudo, mot_de_passe,ip) VALUES (:nom, :prenom, :pseudo, :mot_de_passe, :ip)";
 
     $requete = $pdo->prepare($sql);
 
@@ -38,8 +38,18 @@ function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe)
         'nom' => $nom,
         'prenom' => $prenom,
         'pseudo' => $pseudo,
-        'mot_de_passe' => $hash
+        'mot_de_passe' => $hash,
+        'ip' => $ip 
     ]);
+}
+function pseudoExiste(PDO $pdo, $pseudo)
+{
+    $sql = "SELECT COUNT(*) FROM utilisateurs WHERE pseudo = :pseudo";
+
+    $requete = $pdo->prepare($sql);
+    $requete->execute(['pseudo' => $pseudo]);
+
+    return $requete->fetchColumn() > 0;
 }
 
 function get_user_by_pseudo(PDO $pdo, $pseudo)
@@ -64,6 +74,9 @@ function connexion(PDO $pdo, string $pseudo, string $mot_de_passe)
         return false;
     }
     session_regenerate_id(true);
+    $sql = "UPDATE utilisateurs
+        SET derniere_connexion = CURRENT_TIMESTAMP
+        WHERE pseudo = :pseudo";
 
     $_SESSION['pseudo'] = $user['pseudo'];
 

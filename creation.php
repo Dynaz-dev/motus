@@ -2,16 +2,29 @@
 require_once 'database.php';
 require_once __DIR__ . '/config.php';
 
+$ip = $_SERVER['REMOTE_ADDR']; 
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $nom = $_POST['nom'];
     $prenom = $_POST['prenom'];
     $pseudo = $_POST['pseudo'];
     $mot_de_passe = $_POST['password'];
 
-    if (creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe)) {
-        header('Location: login.php');
+    $ip = $_SERVER['REMOTE_ADDR'];
+
+    if (pseudoExiste($pdo, $pseudo)) {
+
+        echo "Ce pseudo est déjà utilisé.";
+
     } else {
-        echo "Erreur lors de la création du compte.";
+
+        if (creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe, $ip)) {
+            header('Location: login.php');
+            exit;
+        } else {
+            echo "Erreur lors de la création du compte.";
+        }
     }
 }
 ?>

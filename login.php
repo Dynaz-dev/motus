@@ -1,6 +1,20 @@
 <?php
+session_start();
 require_once 'database.php';
 require_once __DIR__ . '/config.php';
+
+$ip = $_SERVER['REMOTE_ADDR']; 
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $pseudo = $_POST['pseudo'];
+    $mot_de_passe = $_POST['password'];
+
+    if (connexion($pdo, $pseudo, $mot_de_passe)) {
+        header('Location: index.php');
+    } else {
+        echo "Erreur lors de la connexion.";
+    }
+}
 ?>
 
 <!DOCTYPE html>

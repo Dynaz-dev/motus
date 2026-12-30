@@ -82,3 +82,30 @@ function connexion(PDO $pdo, string $pseudo, string $mot_de_passe)
 
     return true;
 }
+
+function enregistrerPartie($pdo, $pseudo, $resultat, $duree)
+{
+    $requete = $pdo->prepare(
+        "SELECT Id_utilisateurs FROM utilisateurs WHERE pseudo = :pseudo"
+    );
+
+    $requete->execute([
+        'pseudo' => $pseudo
+    ]);
+
+    $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
+
+    if ($utilisateur) {
+
+        $requete = $pdo->prepare(
+            "INSERT INTO parties (utilisateur_id, resultat, duree_secondes)
+             VALUES (:utilisateur_id, :resultat, :duree)"
+        );
+
+        $requete->execute([
+            'utilisateur_id' => $utilisateur['Id_utilisateurs'],
+            'resultat' => $resultat,
+            'duree' => $duree
+        ]);
+    }
+}

@@ -9,6 +9,7 @@ if (!isset($_SESSION['motMystere'])) {
     $_SESSION['tentatives'] = [];
     $_SESSION['essais'] = 0;
     $_SESSION['termine'] = false;
+    $_SESSION['debut_partie'] = time();
 }
 
 if (isset($_POST['retry'])) {
@@ -76,17 +77,31 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
             $_SESSION['message'] = "Bravo ! Tu as trouvé le mot !";
             $_SESSION['termine'] = true;
+
+            if (isset($_SESSION['pseudo'])) {
+
+                $duree = time() - $_SESSION['debut_partie'];
+
+                enregistrerPartie($pdo, $_SESSION['pseudo'], 'victoire', $duree);
+            }
+
         } elseif ($_SESSION['essais'] >= 6) {
 
             $_SESSION['message'] = "Perdu ! Le mot était " . $_SESSION['motMystere'];
             $_SESSION['termine'] = true;
+
+            if (isset($_SESSION['pseudo'])) {
+
+                $duree = time() - $_SESSION['debut_partie'];
+                error_log("Tentative d'enregistrement d'une partie");
+                
+                enregistrerPartie($pdo, $_SESSION['pseudo'], 'echec', $duree);
+            }
+
         } else {
 
             $_SESSION['message'] = "Ce n'est pas le bon mot, essaie encore !";
         }
-    } else {
-
-        $_SESSION['message'] = "Tu dois saisir exactement 6 lettres.";
     }
 }
 
@@ -108,11 +123,22 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
     <header>
         <button type="button">☰</button>
-        <a href="index.php" id="connexion">
+
+        <a href="index.php" class="h1">
             <h1>Sportdle</h1>
         </a>
+
         <div>
-            <a href="login.php" class="btn-connexion" id="connexion">Connexion</a>
+            <?php if (isset($_SESSION['pseudo'])): ?>
+
+                <a href="compte.php" class="btn-connexion">Mon compte</a>
+
+            <?php else: ?>
+
+                <a href="login.php" class="btn-connexion">Connexion</a>
+
+            <?php endif; ?>
+
             <button type="button">⚙</button>
         </div>
     </header>

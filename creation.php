@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <header>
         <button type="button">☰</button>
-        <a href="index.php" id="connexion">
+        <a href="index.php" class="h1">
             <h1>Sportdle</h1>
         </a>
         <button type="button">⚙</button>

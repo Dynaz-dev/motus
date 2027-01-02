@@ -4,7 +4,6 @@ session_start();
 require_once __DIR__ . '/config.php';
 require_once 'database.php';
 
-// Vérifie que le joueur est connecté
 if (!isset($_SESSION['pseudo'])) {
     header("Location: login.php");
     exit();
@@ -12,7 +11,6 @@ if (!isset($_SESSION['pseudo'])) {
 
 $dateAujourdHui = date('Y-m-d');
 
-// Nouvelle journée : on réinitialise les données du jeu
 if (
     !isset($_SESSION['date_partie']) ||
     $_SESSION['date_partie'] !== $dateAujourdHui
@@ -28,7 +26,6 @@ if (
 
     $_SESSION['date_partie'] = $dateAujourdHui;
 
-    // Vérifie si le joueur peut commencer une partie
     $partieAutorisee = commencerPartie($pdo, $_SESSION['pseudo']);
 
     if ($partieAutorisee) {
@@ -42,13 +39,11 @@ if (
     }
 }
 
-// Valeurs par défaut
 $_SESSION['tentatives'] = $_SESSION['tentatives'] ?? [];
 $_SESSION['essais'] = $_SESSION['essais'] ?? 0;
 $_SESSION['termine'] = $_SESSION['termine'] ?? false;
 
 
-// On accepte les propositions uniquement si une partie existe
 if (
     isset($_POST['valider']) &&
     isset($_SESSION['motMystere']) &&
@@ -97,7 +92,6 @@ if (
 
         $_SESSION['essais']++;
 
-        // Victoire
         if ($try === $_SESSION['motMystere']) {
 
             $_SESSION['message'] = "Bravo ! Tu as trouvé le mot !";
@@ -112,7 +106,6 @@ if (
                 $duree
             );
 
-        // Défaite
         } elseif ($_SESSION['essais'] >= 6) {
 
             $_SESSION['message'] =
@@ -138,7 +131,6 @@ if (
         $_SESSION['message'] = "Tu dois saisir exactement 6 lettres.";
     }
 }
-// Évite de renvoyer le formulaire lorsqu'on actualise la page
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header("Location: index.php");
     exit();
@@ -161,8 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <header>
-        <button type="button">☰</button>
-
+        <div></div>
         <a href="index.php" class="h1">
             <h1>Sportdle</h1>
         </a>
@@ -178,7 +169,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <?php endif; ?>
 
-            <button type="button">⚙</button>
         </div>
     </header>
 

@@ -2,6 +2,14 @@
 session_start();
 require_once 'database.php';
 
+if (isset($_POST['deconnexion'])) {
+    $_SESSION = [];
+    session_destroy();
+
+    header("Location: login.php");
+    exit();
+}
+
 
 if(!isset($_SESSION['pseudo'])){
     header('Location: login.php');
@@ -30,16 +38,22 @@ $classement = getClassement($pdo, $stats['victoires'], $stats['temps_moyen']);
 <body>
 
     <header>
-        <button type="button">☰</button>
+        <div>
+            <a href="index.php" class="btn-connexion">Retour au jeu</a>
+            
+        </div>
 
         <a href="index.php" class="h1">
             <h1>Sportdle</h1>
         </a>
-
         <div>
-            <a href="index.php" class="btn-connexion">Retour au jeu</a>
-            <button type="button">⚙</button>
+            <form method="POST">
+                <button type="submit" name="deconnexion" class="btn-deconnexion">
+                    Déconnexion
+                </button>
+            </form>
         </div>
+        
     </header>
     
 <main class="compte-container">

@@ -41,11 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <body>
     <header>
-        <button type="button">☰</button>
+        <div></div>
         <a href="index.php" class="h1">
             <h1>Sportdle</h1>
         </a>
-        <button type="button">⚙</button>
+        <div></div>
     </header>
     <main>
         <div class="form-label">

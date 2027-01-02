@@ -15,7 +15,6 @@ try {
     die("Erreur de connexion : " . $e->getMessage());
 }
 
-//recupérer les mots de la base de données
 
 function getMotMystere($pdo)
 {

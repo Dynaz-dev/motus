@@ -25,6 +25,72 @@ function getMotMystere($pdo)
     return $requete->fetchColumn();
 }
 
+function getMotDuJour($pdo){
+    $date = date('Y-m-d');
+
+    $requete = $pdo->prepare(
+        "SELECT mot FROM mot_du_jour WHERE date_jour = :date"
+    );
+    $requete->execute(['date'=> $date]);
+
+    $mot = $requete->fetchColumn();
+
+    if ($mot){
+        return $mot;
+    }
+
+    $mot = getMotMystere($pdo);
+
+    $requete = $pdo->prepare(
+        "INSERT INTO mot_du_jour (date_jour, mot)
+        VALUES (:date, :mot)"
+    );
+    $requete->execute([
+        'date' => $date,
+        'mot' => $mot
+    
+    ]);
+    return $mot;
+}
+
+function getIdUtilisateur($pdo, $pseudo){
+    $requete = $pdo->prepare(
+    "SELECT Id_utilisateurs FROM utilisateurs WHERE pseudo = :pseudo"
+);
+$requete->execute([
+    'pseudo' => $pseudo
+]);
+return $requete->fetchColumn();
+}
+
+function commencerPartie($pdo, $pseudo){
+    $idUtilisateur = getIdUtilisateur($pdo, $pseudo);
+    $date = date('Y-m-d');
+    $requete = $pdo->prepare(
+        "SELECT id
+        FROM parties
+        WHERE utilisateur_id = :id
+        AND date_jour = :date"
+    );
+    $requete->execute([
+        'id'=>$idUtilisateur,
+        'date'=> $date
+    ]);
+
+    if ($requete->fetch()){
+        return false; 
+    }
+    $requete = $pdo->prepare(
+        "INSERT INTO parties (utilisateur_id, resultat, duree_secondes, date_jour)
+        VALUES (:id, 'en_cours', 0, :date)"
+    );
+    $requete->execute([
+        'id' => $idUtilisateur,
+        'date' => $date
+    ]);
+    return true; 
+}
+
 // Partie utilisateurs 
 
 function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe, $ip)
@@ -77,50 +143,39 @@ function connexion(PDO $pdo, string $pseudo, string $mot_de_passe)
     $sql = "UPDATE utilisateurs
         SET derniere_connexion = CURRENT_TIMESTAMP
         WHERE pseudo = :pseudo";
+    $requete = $pdo->prepare($sql);
+    $requete->execute(['pseudo' => $pseudo]);
 
     $_SESSION['pseudo'] = $user['pseudo'];
 
     return true;
 }
 
+
 function enregistrerPartie($pdo, $pseudo, $resultat, $duree)
 {
+    $idUtilisateur = getIdUtilisateur($pdo, $pseudo);
+
     $requete = $pdo->prepare(
-        "SELECT Id_utilisateurs FROM utilisateurs WHERE pseudo = :pseudo"
+        "UPDATE parties
+         SET resultat = :resultat,
+             duree_secondes = :duree
+         WHERE utilisateur_id = :id
+         AND date_jour = :date"
     );
 
     $requete->execute([
-        'pseudo' => $pseudo
+        'resultat' => $resultat,
+        'duree' => $duree,
+        'id' => $idUtilisateur,
+        'date' => date('Y-m-d')
     ]);
-
-    $utilisateur = $requete->fetch(PDO::FETCH_ASSOC);
-
-    if ($utilisateur) {
-
-        $requete = $pdo->prepare(
-            "INSERT INTO parties (utilisateur_id, resultat, duree_secondes)
-             VALUES (:utilisateur_id, :resultat, :duree)"
-        );
-
-        $requete->execute([
-            'utilisateur_id' => $utilisateur['Id_utilisateurs'],
-            'resultat' => $resultat,
-            'duree' => $duree
-        ]);
-    }
 }
+
 
 // Page compte.php
 
-function getIdUtilisateur($pdo, $pseudo){
-    $requete = $pdo->prepare(
-    "SELECT Id_utilisateurs FROM utilisateurs WHERE pseudo = :pseudo"
-);
-$requete->execute([
-    'pseudo' => $pseudo
-]);
-return $requete->fetchColumn();
-}
+
 
 function getStatistique($pdo, $idUtilisateur){
     $requete = $pdo->prepare(

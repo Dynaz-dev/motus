@@ -36,6 +36,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
         $resultat = array_fill(0, $longueur, 'absente');
 
         $lettresRestantes = $secretLettres;
+    }
 
         //  lettres bien placées
         for ($i = 0; $i < $longueur; $i++) {
@@ -93,8 +94,7 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
             if (isset($_SESSION['pseudo'])) {
 
                 $duree = time() - $_SESSION['debut_partie'];
-                error_log("Tentative d'enregistrement d'une partie");
-                
+
                 enregistrerPartie($pdo, $_SESSION['pseudo'], 'echec', $duree);
             }
 
@@ -102,8 +102,8 @@ if (isset($_POST['valider']) && !$_SESSION['termine']) {
 
             $_SESSION['message'] = "Ce n'est pas le bon mot, essaie encore !";
         }
-    }
 }
+
 
 ?>
 

@@ -15,7 +15,7 @@ try {
     die("Erreur de connexion : " . $e->getMessage());
 }
 
-# recupérer les mots de la base de données
+//recupérer les mots de la base de données
 
 function getMotMystere($pdo)
 {
@@ -25,7 +25,7 @@ function getMotMystere($pdo)
     return $requete->fetchColumn();
 }
 
-# Partie utilisateurs 
+// Partie utilisateurs 
 
 function creerUser($pdo, $nom, $prenom, $pseudo, $mot_de_passe, $ip)
 {
@@ -109,3 +109,59 @@ function enregistrerPartie($pdo, $pseudo, $resultat, $duree)
         ]);
     }
 }
+
+// Page compte.php
+
+function getIdUtilisateur($pdo, $pseudo){
+    $requete = $pdo->prepare(
+    "SELECT Id_utilisateurs FROM utilisateurs WHERE pseudo = :pseudo"
+);
+$requete->execute([
+    'pseudo' => $pseudo
+]);
+return $requete->fetchColumn();
+}
+
+function getStatistique($pdo, $idUtilisateur){
+    $requete = $pdo->prepare(
+    "SELECT 
+        COUNT(CASE WHEN resultat = 'victoire' THEN 1 END) AS victoires, 
+        COUNT(CASE WHEN resultat = 'echec' THEN 1 END) AS defaites, 
+        COUNT(CASE WHEN resultat = 'abandon' THEN 1 END ) AS abandons, 
+        AVG(duree_secondes) AS temps_moyen 
+    FROM parties 
+    WHERE utilisateur_id = :id"
+); 
+$requete->execute(['id'=> $idUtilisateur]);
+
+return $requete->fetch(PDO::FETCH_ASSOC);
+}
+
+function getClassement($pdo, $victoires, $tempsMoyen)
+{
+    $requete = $pdo->prepare(
+        "SELECT COUNT(*) + 1 AS classement
+        FROM (
+            SELECT
+                u.Id_utilisateurs,
+                COUNT(CASE WHEN p.resultat = 'victoire' THEN 1 END) AS victoires,
+                COALESCE(AVG(p.duree_secondes), 999999999) AS temps_moyen
+            FROM utilisateurs u
+            LEFT JOIN parties p ON p.utilisateur_id = u.Id_utilisateurs
+            GROUP BY u.Id_utilisateurs
+        ) AS classement_joueurs
+        WHERE victoires > :victoires
+        OR (
+            victoires = :victoires
+            AND temps_moyen < :temps_moyen
+        )"
+    );
+
+    $requete->execute([
+        'victoires' => $victoires,
+        'temps_moyen' => $tempsMoyen ?? 999999999
+    ]);
+
+    return $requete->fetchColumn();
+}
+

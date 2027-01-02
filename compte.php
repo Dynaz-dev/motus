@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once 'database.php';
+
 
 if(!isset($_SESSION['pseudo'])){
     header('Location: login.php');
@@ -7,6 +9,10 @@ if(!isset($_SESSION['pseudo'])){
 }
 
 $pseudo = $_SESSION['pseudo'];
+
+$idUtilisateur = getIdUtilisateur($pdo, $pseudo);
+$stats = getStatistique($pdo, $idUtilisateur); 
+$classement = getClassement($pdo, $stats['victoires'], $stats['temps_moyen']);
 
 ?>
 
@@ -35,16 +41,61 @@ $pseudo = $_SESSION['pseudo'];
             <button type="button">⚙</button>
         </div>
     </header>
-    <main>
+    
+<main class="compte-container">
+
+    <div class="compte-intro">
+        <p class="compte-sous-titre">ESPACE JOUEUR</p>
+
         <h2>Mon compte</h2>
 
-        <p>Bienvenue <?php echo htmlspecialchars($pseudo); ?> !</p>
+        <p class="compte-bienvenue">
+            Content de te revoir,
+         <strong><?= htmlspecialchars($pseudo) ?></strong> !
+        </p>
+    </div>
 
-        <section>
-            <h3>Mes statistiques</h3>
+    <section class="statistiques">
 
-        </section>
-    </main>
+        <h3>Mes statistiques</h3>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p class="stat-valeur"><?= $stats['victoires'] ?></p>
+                <p>Victoires</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-valeur"><?= $stats['defaites'] ?></p>
+                <p>Défaites</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-valeur"><?= $stats['abandons'] ?></p>
+                <p>Abandons</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-valeur">
+                    <?= $stats['temps_moyen'] !== null
+                        ? round($stats['temps_moyen']) . ' s'
+                        : '--' ?>
+                </p>
+                <p>Temps moyen</p>
+            </div>
+
+        </div>
+
+        <div class="classement-card">
+            <p>Classement mondial</p>
+            <strong>#<?= $classement ?></strong>
+        </div>
+
+    </section>
+
+</main>
+
 
 </body>
 </html>

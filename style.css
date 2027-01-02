@@ -158,3 +158,98 @@ main p {
   border-color: #555;
   color: white;
 }
+
+main.compte-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 70px auto;
+}
+
+.compte-container .compte-intro {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.compte-container .statistiques {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.compte-container .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.compte-container .stat-card {
+    display: block;
+    background: #100a35;
+    border: 1px solid #e1d602;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.compte-container .stat-card .stat-valeur {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 5px 0 10px;
+}
+
+.compte-container .stat-card p:not(.stat-valeur) {
+    color: #aaa;
+    margin: 0;
+}
+
+.compte-container .classement-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #100a35;
+    border: 1px solid #30205c;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+}
+.statistiques h3 {
+    margin-bottom: 35px;
+}
+
+.compte-intro {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.compte-sous-titre {
+    color: #8618ed;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.compte-intro h2 {
+    color: white;
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.compte-bienvenue {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.compte-bienvenue strong {
+    color: #a855f7;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 600px) {
+    .compte-container .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
